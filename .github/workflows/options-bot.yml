@@ -1,0 +1,85 @@
+name: nse-options-paper-bot
+
+on:
+  schedule:
+    # every 15 min, 03:07-10:52 UTC Mon-Fri; the bot itself only acts 09:07-15:40 IST
+    - cron: "7,22,37,52 3-10 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      check_data:
+        description: "Only check that Groww and Yahoo answer from GitHub (writes nothing)"
+        type: boolean
+        default: false
+      test_alert:
+        description: "Send a Telegram test alert"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: options-paper-bot
+  cancel-in-progress: false
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+
+      - name: Check data sources
+        if: ${{ inputs.check_data }}
+        run: python bot.py --check-data
+
+      - name: Run bot (paper)
+        if: ${{ !inputs.check_data }}
+        run: |
+          python bot.py --once
+          python export_dashboard.py
+
+      - name: Save state
+        if: ${{ !inputs.check_data }}
+        run: |
+          git config user.name "paper-bot"
+          git config user.email "paper-bot@users.noreply.github.com"
+          for f in docs state.json orders.csv trades.csv equity.csv; do [ -e "$f" ] && git add "$f"; done
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -q -m "paper tick $(date -u +%Y-%m-%dT%H:%MZ)"
+          git pull -q --rebase && git push -q || (sleep 15 && git pull -q --rebase && git push -q)
+
+      - name: Test alert
+        if: ${{ inputs.test_alert }}
+        run: python notify.py "nse-options-paper-bot test alert"
+
+  # Backup for GitHub's cron, which is often late or skipped: each run waits for the next
+  # 15-minute slot and starts the following run itself (workflow_dispatch by GITHUB_TOKEN is allowed
+  # to start runs). The concurrency group keeps at most one run waiting, so chains never pile up.
+  next:
+    needs: tick
+    if: ${{ always() && !inputs.check_data }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Wait for the next slot, then start the next run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          s=$(python next_slot.py)
+          echo "next run in ${s}s"
+          sleep "$s"
+          gh workflow run options-bot.yml --ref main
