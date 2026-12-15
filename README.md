@@ -6,7 +6,7 @@ places a real order, has no broker login and holds no API keys. Nothing here is 
 It runs on GitHub Actions every 15 minutes on NSE trading days (09:07-15:37 IST), records every leg
 order and closed position in CSV files in this repo, and publishes a dashboard from `docs/`.
 
-Dashboard: _added after the first deployment_.
+Dashboard: https://nse-options-paper-bot.vercel.app
 
 ## Rules
 
