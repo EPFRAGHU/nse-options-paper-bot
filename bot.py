@@ -3,7 +3,7 @@ import argparse
 import json
 import os
 import sys
-from datetime import date, datetime, time
+from datetime import date, datetime, time, timedelta
 
 import notify
 from optbot import data
@@ -13,6 +13,7 @@ from optbot.records import EQUITY_FIELDS, ORDER_FIELDS, TRADE_FIELDS, append_csv
 from optbot.strategy import pick_expiry
 
 OPEN_RUN, CLOSE_RUN = time(9, 7), time(15, 40)
+BAR, STALE_BARS = timedelta(minutes=5), timedelta(minutes=15)  # same 15-minute limit as option prices
 
 
 def now_ist():
@@ -34,7 +35,7 @@ def save_state(path, st):
 def fetch_chain_for(st, today):
     """The open position's expiry, else the entry expiry (nearest after today)."""
     pos = st["position"]
-    if pos:
+    if pos and date.fromisoformat(pos["expiry"]) >= today:  # an expired contract has no chain any more
         return data.fetch_chain(date.fromisoformat(pos["expiry"]))
     first = data.fetch_chain(None)
     want = pick_expiry(first.expiries, today)
@@ -46,8 +47,12 @@ def fetch_inputs(st, now):
     for sym in ("^NSEI", "^INDIAVIX"):
         try:
             bars[sym] = data.completed(data.fetch_bars(sym, "1d"), now)
-            if now.time() >= time(9, 30) and not any(b.t.date() == now.date() for b in bars[sym]):
+            today = [b for b in bars[sym] if b.t.date() == now.date()]
+            if now.time() >= time(9, 30) and not today:
                 errors.append(f"{sym}: no bars for today")
+            elif today and now.time() <= time(15, 30) and today[-1].t + BAR + STALE_BARS < now:
+                errors.append(f"{sym}: stale, last bar ended {today[-1].t + BAR:%H:%M}")
+                bars[sym] = []  # a frozen feed must not drive a signal
         except data.DataError as e:
             bars[sym] = []
             errors.append(str(e))

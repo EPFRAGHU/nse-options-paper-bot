@@ -209,3 +209,20 @@ def test_cost_to_close_none_when_leg_missing():
     q = dict(chain.quotes)
     del q[(s["strike"], "PE")]
     assert cost_to_close(st["position"], chain._replace(quotes=q), at(D, 10, 7))[0] is None
+
+
+def test_after_expiry_position_closes_on_next_run():
+    # Review fix: no run reached 15:20 on expiry day; the first run after expiry closes at last prices.
+    st, chain, _ = opened_bull_put()
+    later = at(date(2026, 12, 23), 10, 7)
+    _, trades = run(st, mk_day(date(2026, 12, 23), OR), [], bs_chain(25960, later, expiry=date(2026, 12, 29)), later)
+    assert trades and trades[0]["exit_reason"] == "closed after expiry on stale prices"
+    assert st["position"] is None
+
+
+def test_preopen_stale_prices_are_not_a_data_error():
+    # Review fix: at 09:07 every LTP is from yesterday; that is the market being shut, not a broken feed.
+    st, chain, _ = opened_bull_put()
+    now = at(date(2026, 12, 16), 9, 7)
+    _, trades = run(st, [], [], chain, now)
+    assert trades == [] and st["position"] is not None and st["status"] == "ok"

@@ -138,3 +138,12 @@ def test_size_caps():
     assert size(60.0, 65, *_spread(100.0, 40.0), 100000.0) == 1
     assert size(80.0, 65, *_spread(120.0, 40.0), 100000.0) == 0
     assert size(36.0, 65, *_spread(76.0, 40.0), 15000.0) == 1  # 2 lots' worst case 21,320 > cash
+
+
+def test_condor_vix_verdict_fixed_at_1100():
+    # Review fix: VIX is judged once, on the bar ending by 11:05; a later dip below 15 does not open a condor.
+    v = mk_day(D, [15.2] * 22 + [14.8] * 10)  # bars starting 09:15..11:00 at 15.2, later 14.8
+    s, why = decide(datetime(2026, 12, 15, 11, 22), bars([25900] * 20), v)
+    assert s is None and "15.20" in why
+    v = mk_day(D, [14.8] * 22 + [15.5] * 10)
+    assert decide(datetime(2026, 12, 15, 11, 22), bars([25900] * 20), v)[0] == "iron_condor"

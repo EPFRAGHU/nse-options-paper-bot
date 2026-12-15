@@ -95,11 +95,15 @@ def parse_chain(doc, expiry):
         lot = int(det["expiryLotSize"])
     except (KeyError, TypeError, ValueError) as e:
         raise DataError(f"chain: bad expiry details ({type(e).__name__})")
+    if not expiries:
+        raise DataError("chain: empty expiry list")
     if current != expiry:
         raise DataError(f"chain: asked for {expiry}, got {current}")
     quotes = {}
     for r in oc.get("optionChains") or []:
         strike = int(round((r.get("strikePrice") or 0) / 100))
+        if strike <= 0:
+            continue  # a row without a strike is not a price
         for key, kind in (("callOption", "CE"), ("putOption", "PE")):
             o = r.get(key)
             if not o or o.get("ltp") is None or not o.get("lastTradeTime"):

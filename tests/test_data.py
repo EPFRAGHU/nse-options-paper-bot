@@ -37,3 +37,16 @@ def test_index_bars_fixture():
     bars = [b for b in parse_chart(load_gz("yahoo-NSEI-5m.json.gz")) if b.t.date() == date(2026, 12, 15)]
     assert bars and bars[0].t.time() == time(9, 15)
     assert yahoo_url("^NSEI", "1d", "query1").endswith("/%5ENSEI?range=1d&interval=5m")
+
+
+def test_parse_chain_drops_rows_without_strike():
+    doc = load_gz(CHAIN)
+    doc["optionChain"]["optionChains"].append({"callOption": {"ltp": 5, "lastTradeTime": 1797308190}})
+    assert all(k > 0 for k, _ in parse_chain(doc, date(2026, 12, 22)).quotes)
+
+
+def test_parse_chain_requires_expiry_list():
+    doc = load_gz(CHAIN)
+    doc["optionChain"]["expiryDetailsDto"]["expiryDates"] = []
+    with pytest.raises(DataError):
+        parse_chain(doc, date(2026, 12, 22))

@@ -78,3 +78,18 @@ def test_export_main_writes_docs(tmp_path, stubs):
     export_dashboard.main(str(tmp_path))
     assert (tmp_path / "docs" / "index.html").exists()
     assert json.loads((tmp_path / "docs" / "data" / "summary.json").read_text())["last_run"] == "2026-12-15T10:07"
+
+
+def test_bot_stale_yahoo_bars_are_an_error(tmp_path, stubs):
+    # Review fix: the fixture's last bar ends 10:10; at 11:07 that is a frozen feed, not a quiet market.
+    bot.main(["--once", "--now", "2026-12-15 11:07", "--root", str(tmp_path)])
+    st = json.loads((tmp_path / "state.json").read_text())
+    assert st["status"] == "data error" and any("^NSEI" in e and "stale" in e for e in st["errors"])
+    assert st["signal"]["decision"] is None
+
+
+def test_expired_position_fetches_entry_chain(stubs):
+    st = {"position": {"expiry": "2026-12-22"}}
+    with pytest.raises(data.DataError):  # the stub has no 29 Dec chain; only the calls matter here
+        bot.fetch_chain_for(st, date(2026, 12, 23))
+    assert stubs == [None, date(2026, 12, 29)]  # the entry chain, never the expired 22 Dec one

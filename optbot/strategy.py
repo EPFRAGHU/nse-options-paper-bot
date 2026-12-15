@@ -5,7 +5,7 @@ from .greeks import delta, implied_vol, years_to_expiry
 from .market import leg_charges
 
 OR_START, OR_END = time(9, 15), time(9, 45)
-CONDOR_FROM, LAST_ENTRY = time(11, 0), time(13, 0)
+CONDOR_FROM, LAST_ENTRY, VIX_BAR_BY = time(11, 0), time(13, 0), time(11, 5)
 VIX_MAX = 15.0
 TARGET_DELTA, WIDTH = 0.20, 200
 MAX_PLANNED_LOSS, MAX_LOTS = 5000.0, 2
@@ -53,9 +53,10 @@ def decide(now, spot_bars, vix_bars):
         return b[0], f"5-min close {side} at {b[1]:%H:%M}"
     if now.time() < CONDOR_FROM:
         return None, "inside opening range, waiting"
-    vb = _day_bars(vix_bars, day, now)
+    # VIX is judged once, as the 11:07 run would see it: the last bar ending by 11:05
+    vb = [b for b in _day_bars(vix_bars, day, now) if (b.t + FIVE).time() <= VIX_BAR_BY]
     if not vb:
-        return None, "no India VIX bar today"
+        return None, "no India VIX bar by 11:05"
     v = vb[-1].c
     if v < VIX_MAX:
         return "iron_condor", f"no breakout by 11:00, VIX {v:.2f} < {VIX_MAX:g}"

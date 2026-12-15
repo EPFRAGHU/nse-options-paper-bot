@@ -154,7 +154,13 @@ and :52 past each hour from 09:07 to 15:37 on NSE trading days.
 - A leg with zero volume or zero open interest today is not eligible as a short or long strike.
 - The one exception: if the expiry-day exit is due and fresh prices are still missing at the
   15:22 run, the position is closed at the last prices seen, marked "forced close on stale prices"
-  in the trade record. Never later than that, so no position runs into settlement.
+  in the trade record. Never later than that, so no position runs into settlement. If no run at all
+  manages that (GitHub skipped them), the first run after the expiry date closes it the same way,
+  marked "closed after expiry on stale prices".
+- Yahoo bars whose last bar ended more than 15 minutes before a run (09:30-15:30) count as a data
+  error: no signal is evaluated from a frozen feed.
+- The quiet-day VIX test uses the VIX bar ending by 11:05 (what the 11:07 run sees), so a later run
+  reaches the same verdict.
 - If Yahoo spot or VIX bars are missing, no signal is evaluated that run (open positions are still
   managed from the Groww chain, which also carries the spot price).
 

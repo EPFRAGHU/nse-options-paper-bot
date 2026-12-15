@@ -11,7 +11,7 @@ from .strategy import (LAST_ENTRY, WIDTH, _fresh, decide, opening_range, pick_ex
 
 TARGET_FRAC, STOP_MULT = 0.5, 2.0
 DAY_LOSS, HALT_DD = 10000.0, 0.90
-EXPIRY_EXIT, STALE_EXIT = time(14, 20), time(15, 20)
+EXPIRY_EXIT, STALE_EXIT, MARKET_OPEN = time(14, 20), time(15, 20), time(9, 15)
 CLOSE = {"SELL": "BUY", "BUY": "SELL"}
 
 
@@ -139,7 +139,7 @@ def run(st, spot_bars, vix_bars, chain, now, stop_file=False):
         st.update(day=now.date().isoformat(), entered_today=False, day_stopped=False, runs_today=0)
     st["runs_today"] += 1
     st["last_run"] = stamp
-    orders, trades, data_ok = [], [], chain is not None
+    orders, trades = [], []
 
     pos, cost = st["position"], None
     if pos:
@@ -147,7 +147,6 @@ def run(st, spot_bars, vix_bars, chain, now, stop_file=False):
             cost, ltps = cost_to_close(pos, chain, now)
             if cost is not None:
                 st["last_cost"], pos["last_ltp"] = cost, ltps
-        data_ok = cost is not None
     if new_day:
         st["day_start_equity"] = equity(st)
 
@@ -155,6 +154,9 @@ def run(st, spot_bars, vix_bars, chain, now, stop_file=False):
         reason = _exit_reason(st, cost, now) if cost is not None else None
         if reason:
             o, t = _close(st, pos["last_ltp"], reason, stamp)
+        elif cost is None and pos["expiry"] < now.date().isoformat():
+            # no run managed to close it on expiry day: never let it sit open past expiry
+            o, t = _close(st, pos["last_ltp"], "closed after expiry on stale prices", stamp)
         elif cost is None and now.date().isoformat() == pos["expiry"] and now.time() >= STALE_EXIT:
             o, t = _close(st, pos["last_ltp"], "forced close on stale prices", stamp)
         else:
@@ -181,5 +183,9 @@ def run(st, spot_bars, vix_bars, chain, now, stop_file=False):
     st["peak"] = max(st["peak"], eq)
     if eq < HALT_DD * st["peak"]:
         st["halted"] = True
+    # before 09:15 every price is from the last session: that is the market being shut, not a broken feed
+    held = st["position"]
+    data_ok = chain is not None and (held is None or held["opened"] == stamp or cost is not None
+                                     or now.time() < MARKET_OPEN)
     st["status"] = "data error" if not data_ok else ("halted" if st["halted"] else "ok")
     return orders, trades
