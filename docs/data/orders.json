@@ -1,0 +1,22 @@
+[
+ {
+  "time": "2026-12-15T10:56",
+  "contract": "NIFTY26D2226350CE",
+  "side": "SELL",
+  "qty": 130.0,
+  "ltp": 52.6,
+  "price": 52.05,
+  "value": 6766.5,
+  "reason": "bear_call entry"
+ },
+ {
+  "time": "2026-12-15T10:56",
+  "contract": "NIFTY26D2226550CE",
+  "side": "BUY",
+  "qty": 130.0,
+  "ltp": 25.9,
+  "price": 26.4,
+  "value": 3432.0,
+  "reason": "bear_call entry"
+ }
+]

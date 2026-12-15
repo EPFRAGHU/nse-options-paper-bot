@@ -1,0 +1,3 @@
+time,contract,side,qty,ltp,price,value,reason
+2026-12-15T10:56,NIFTY26D2226350CE,SELL,130,52.6,52.05,6766.5,bear_call entry
+2026-12-15T10:56,NIFTY26D2226550CE,BUY,130,25.9,26.4,3432.0,bear_call entry
