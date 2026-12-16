@@ -1,1 +1,19 @@
-[]
+[
+ {
+  "opened": "2026-12-15T10:56",
+  "closed": "2026-12-16T12:22",
+  "structure": "bear_call",
+  "expiry": "2026-12-22",
+  "strikes": "26350CE/26550CE",
+  "lots": 2.0,
+  "qty": 130.0,
+  "credit": 25.65,
+  "exit_cost": 11.35,
+  "gross": 1859.0,
+  "charges": 108.34,
+  "net": 1750.66,
+  "planned_loss": 3451.1,
+  "worst_case": 22782.1,
+  "exit_reason": "target"
+ }
+]

@@ -1,0 +1,2 @@
+opened,closed,structure,expiry,strikes,lots,qty,credit,exit_cost,gross,charges,net,planned_loss,worst_case,exit_reason
+2026-12-15T10:56,2026-12-16T12:22,bear_call,2026-12-22,26350CE/26550CE,2,130,25.65,11.35,1859.0,108.34,1750.66,3451.1,22782.1,target

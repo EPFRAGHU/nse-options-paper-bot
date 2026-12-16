@@ -18,5 +18,45 @@
   "price": 26.4,
   "value": 3432.0,
   "reason": "bear_call entry"
+ },
+ {
+  "time": "2026-12-16T12:22",
+  "contract": "NIFTY26D2226350CE",
+  "side": "BUY",
+  "qty": 130.0,
+  "ltp": 19.9,
+  "price": 20.4,
+  "value": 2652.0,
+  "reason": "target"
+ },
+ {
+  "time": "2026-12-16T12:22",
+  "contract": "NIFTY26D2226550CE",
+  "side": "SELL",
+  "qty": 130.0,
+  "ltp": 9.55,
+  "price": 9.05,
+  "value": 1176.5,
+  "reason": "target"
+ },
+ {
+  "time": "2026-12-16T12:22",
+  "contract": "NIFTY26D2226100CE",
+  "side": "SELL",
+  "qty": 130.0,
+  "ltp": 52.25,
+  "price": 51.7,
+  "value": 6721.0,
+  "reason": "bear_call entry"
+ },
+ {
+  "time": "2026-12-16T12:22",
+  "contract": "NIFTY26D2226300CE",
+  "side": "BUY",
+  "qty": 130.0,
+  "ltp": 24.25,
+  "price": 24.75,
+  "value": 3217.5,
+  "reason": "bear_call entry"
  }
 ]
