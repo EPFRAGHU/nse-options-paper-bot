@@ -78,5 +78,25 @@
   "price": 10.5,
   "value": 1365.0,
   "reason": "target"
+ },
+ {
+  "time": "2026-12-17T10:52",
+  "contract": "NIFTY26D2225300PE",
+  "side": "SELL",
+  "qty": 130.0,
+  "ltp": 45.95,
+  "price": 45.45,
+  "value": 5908.5,
+  "reason": "bull_put entry"
+ },
+ {
+  "time": "2026-12-17T10:52",
+  "contract": "NIFTY26D2225100PE",
+  "side": "BUY",
+  "qty": 130.0,
+  "ltp": 19.8,
+  "price": 20.3,
+  "value": 2639.0,
+  "reason": "bull_put entry"
  }
 ]
