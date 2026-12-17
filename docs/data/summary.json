@@ -1,6 +1,6 @@
 {
- "as_of": "2026-12-16T15:37",
- "last_run": "2026-12-16T15:37",
+ "as_of": "2026-12-17T09:07",
+ "last_run": "2026-12-17T09:07",
  "status": "ok",
  "errors": [],
  "halted": false,
@@ -10,17 +10,17 @@
  "equity": 101783.52,
  "peak": 101783.52,
  "max_drawdown_pct": 2.2,
- "day": "2026-12-16",
- "day_start_equity": 98784.7,
- "day_pnl": 2998.82,
+ "day": "2026-12-17",
+ "day_start_equity": 101783.52,
+ "day_pnl": 0.0,
  "day_stopped": false,
- "entered_today": true,
+ "entered_today": false,
  "signal": {
   "decision": null,
-  "or_high": 25880.400390625,
-  "or_low": 25736.650390625,
-  "reason": "no entries after 13:00",
-  "vix": 14.640000343322754
+  "or_high": null,
+  "or_low": null,
+  "reason": "waiting for opening range",
+  "vix": null
  },
  "position": {
   "structure": "bear_call",
@@ -70,7 +70,7 @@
    "net": 1750.66
   }
  ],
- "runs_today": 27,
- "runs_expected": 27,
+ "runs_today": 1,
+ "runs_expected": 1,
  "limit_note": "Option prices are checked once per run, roughly every 15 minutes. A position that spikes past its stop and comes back between two runs is never seen to stop out, so results lean slightly optimistic. LTP is also not a quote: real fills could be worse in thin strikes, which the 1% slippage only partly covers."
 }
