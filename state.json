@@ -8,10 +8,10 @@
  "errors": [],
  "halted": false,
  "last_cost": null,
- "last_run": "2026-12-17T09:52",
+ "last_run": "2026-12-17T10:07",
  "peak": 103546.57,
  "position": null,
- "runs_today": 4,
+ "runs_today": 5,
  "signal": {
   "decision": null,
   "or_high": 25596.19921875,

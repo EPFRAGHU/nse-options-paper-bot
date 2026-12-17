@@ -1,6 +1,6 @@
 {
- "as_of": "2026-12-17T09:52",
- "last_run": "2026-12-17T09:52",
+ "as_of": "2026-12-17T10:07",
+ "last_run": "2026-12-17T10:07",
  "status": "ok",
  "errors": [],
  "halted": false,
@@ -42,7 +42,7 @@
    "net": 1795.91
   }
  ],
- "runs_today": 4,
- "runs_expected": 4,
+ "runs_today": 5,
+ "runs_expected": 5,
  "limit_note": "Option prices are checked once per run, roughly every 15 minutes. A position that spikes past its stop and comes back between two runs is never seen to stop out, so results lean slightly optimistic. LTP is also not a quote: real fills could be worse in thin strikes, which the 1% slippage only partly covers."
 }
