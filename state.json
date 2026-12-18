@@ -1,14 +1,14 @@
 {
  "capital": 100000.0,
  "cash": 106759.34,
- "day": "2026-12-17",
- "day_start_equity": 101783.52,
+ "day": "2026-12-18",
+ "day_start_equity": 104503.84,
  "day_stopped": false,
- "entered_today": true,
+ "entered_today": false,
  "errors": [],
  "halted": false,
  "last_cost": 17.35,
- "last_run": "2026-12-17T15:37",
+ "last_run": "2026-12-18T09:07",
  "peak": 104503.84,
  "position": {
   "credit": 25.15,
@@ -45,13 +45,13 @@
   "target": 12.57,
   "worst_case": 22843.96
  },
- "runs_today": 27,
+ "runs_today": 1,
  "signal": {
   "decision": null,
-  "or_high": 25596.19921875,
-  "or_low": 25470.19921875,
-  "reason": "no entries after 13:00",
-  "vix": 14.095000267028809
+  "or_high": null,
+  "or_low": null,
+  "reason": "waiting for opening range",
+  "vix": null
  },
  "status": "ok"
 }
