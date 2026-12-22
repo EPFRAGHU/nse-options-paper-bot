@@ -1,23 +1,57 @@
 {
  "capital": 100000.0,
- "cash": 101515.25,
+ "cash": 104974.04,
  "day": "2026-12-22",
  "day_start_equity": 104907.41,
  "day_stopped": false,
- "entered_today": false,
+ "entered_today": true,
  "errors": [],
  "halted": false,
- "last_cost": null,
- "last_run": "2026-12-22T10:22",
+ "last_cost": 29.15,
+ "last_run": "2026-12-22T10:37",
  "peak": 106603.91,
- "position": null,
- "runs_today": 6,
+ "position": {
+  "credit": 27.05,
+  "entry_charges": 57.71,
+  "expiry": "2026-12-29",
+  "last_ltp": {
+   "NIFTY26DEC25800CE": 50.5,
+   "NIFTY26DEC26000CE": 22.4
+  },
+  "legs": [
+   {
+    "contract": "NIFTY26DEC25800CE",
+    "entry": 49.95,
+    "kind": "CE",
+    "ltp": 50.5,
+    "side": "SELL",
+    "strike": 25800
+   },
+   {
+    "contract": "NIFTY26DEC26000CE",
+    "entry": 22.9,
+    "kind": "CE",
+    "ltp": 22.4,
+    "side": "BUY",
+    "strike": 26000
+   }
+  ],
+  "lots": 2,
+  "opened": "2026-12-22T10:37",
+  "planned_loss": 3631.92,
+  "qty": 130,
+  "stop": 54.1,
+  "structure": "bear_call",
+  "target": 13.53,
+  "worst_case": 22598.92
+ },
+ "runs_today": 7,
  "signal": {
-  "decision": null,
+  "decision": "bear_call",
   "or_high": 25609.05078125,
   "or_low": 25419.44921875,
-  "reason": "inside opening range, waiting",
-  "vix": 13.4375
+  "reason": "5-min close below range low at 10:30; opened bear_call, 2 lot(s), credit 27.05",
+  "vix": 13.470000267028809
  },
  "status": "ok"
 }

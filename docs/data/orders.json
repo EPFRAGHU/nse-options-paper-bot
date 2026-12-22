@@ -158,5 +158,25 @@
   "price": 4.6,
   "value": 598.0,
   "reason": "stop"
+ },
+ {
+  "time": "2026-12-22T10:37",
+  "contract": "NIFTY26DEC25800CE",
+  "side": "SELL",
+  "qty": 130.0,
+  "ltp": 50.5,
+  "price": 49.95,
+  "value": 6493.5,
+  "reason": "bear_call entry"
+ },
+ {
+  "time": "2026-12-22T10:37",
+  "contract": "NIFTY26DEC26000CE",
+  "side": "BUY",
+  "qty": 130.0,
+  "ltp": 22.4,
+  "price": 22.9,
+  "value": 2977.0,
+  "reason": "bear_call entry"
  }
 ]
