@@ -7,16 +7,16 @@
  "entered_today": true,
  "errors": [],
  "halted": false,
- "last_cost": 12.8,
- "last_run": "2026-12-24T14:22",
+ "last_cost": 12.35,
+ "last_run": "2026-12-24T14:37",
  "peak": 106603.91,
  "position": {
   "credit": 18.95,
   "entry_charges": 53.14,
   "expiry": "2026-12-29",
   "last_ltp": {
-   "NIFTY26DEC25700CE": 20.35,
-   "NIFTY26DEC25900CE": 8.55
+   "NIFTY26DEC25700CE": 19.25,
+   "NIFTY26DEC25900CE": 7.9
   },
   "legs": [
    {
@@ -45,13 +45,13 @@
   "target": 9.47,
   "worst_case": 23642.78
  },
- "runs_today": 22,
+ "runs_today": 23,
  "signal": {
   "decision": null,
   "or_high": 25496.099609375,
   "or_low": 25412.849609375,
   "reason": "no entries after 13:00",
-  "vix": 13.170000076293945
+  "vix": 13.199999809265137
  },
  "status": "ok"
 }
