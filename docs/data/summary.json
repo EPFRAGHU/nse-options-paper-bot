@@ -1,67 +1,67 @@
 {
- "as_of": "2026-12-24T09:37",
- "last_run": "2026-12-24T09:37",
+ "as_of": "2026-12-24T09:52",
+ "last_run": "2026-12-24T09:52",
  "status": "ok",
  "errors": [],
  "halted": false,
  "stop_file": false,
  "capital": 100000.0,
- "cash": 104974.04,
- "equity": 102881.04,
+ "cash": 105846.62,
+ "equity": 103123.12,
  "peak": 106603.91,
  "max_drawdown_pct": 5.36,
  "day": "2026-12-24",
  "day_start_equity": 102094.54,
- "day_pnl": 786.5,
+ "day_pnl": 1028.58,
  "day_stopped": false,
- "entered_today": false,
+ "entered_today": true,
  "signal": {
-  "decision": null,
-  "or_high": null,
-  "or_low": null,
-  "reason": "waiting for opening range",
-  "vix": 13.109999656677246
+  "decision": "bear_call",
+  "or_high": 25496.099609375,
+  "or_low": 25412.849609375,
+  "reason": "5-min close below range low at 09:45; opened bear_call, 2 lot(s), credit 18.95",
+  "vix": 13.0649995803833
  },
  "position": {
   "structure": "bear_call",
   "expiry": "2026-12-29",
   "lots": 2,
   "qty": 130,
-  "credit": 27.05,
-  "target": 13.53,
-  "stop": 54.1,
-  "planned_loss": 3631.92,
-  "worst_case": 22598.92,
-  "opened": "2026-12-22T10:37",
-  "entry_charges": 57.71,
+  "credit": 18.95,
+  "target": 9.47,
+  "stop": 37.9,
+  "planned_loss": 2569.78,
+  "worst_case": 23642.78,
+  "opened": "2026-12-24T09:52",
+  "entry_charges": 53.14,
   "legs": [
    {
-    "contract": "NIFTY26DEC25800CE",
-    "strike": 25800,
+    "contract": "NIFTY26DEC25700CE",
+    "strike": 25700,
     "kind": "CE",
     "side": "SELL",
-    "entry": 49.95,
-    "ltp": 22.6
+    "entry": 29.1,
+    "ltp": 29.6
    },
    {
-    "contract": "NIFTY26DEC26000CE",
-    "strike": 26000,
+    "contract": "NIFTY26DEC25900CE",
+    "strike": 25900,
     "kind": "CE",
     "side": "BUY",
-    "entry": 22.9,
-    "ltp": 7.5
+    "entry": 10.15,
+    "ltp": 9.65
    }
   ],
-  "cost": 16.1,
-  "unrealised": 1423.5
+  "cost": 20.95,
+  "unrealised": -260.0
  },
- "net_since_start": 1515.25,
- "charges_total": 428.25,
+ "net_since_start": 3436.26,
+ "charges_total": 535.24,
  "stats": {
-  "trades": 4,
-  "win_rate": 0.75,
-  "profit_factor": 1.39,
-  "best_trade": 1804.99,
+  "trades": 5,
+  "win_rate": 0.8,
+  "profit_factor": 1.9,
+  "best_trade": 1921.01,
   "worst_trade": -3836.31
  },
  "daily": [
@@ -80,9 +80,13 @@
   {
    "date": "2026-12-22",
    "net": -3836.31
+  },
+  {
+   "date": "2026-12-24",
+   "net": 1921.01
   }
  ],
- "runs_today": 3,
- "runs_expected": 3,
+ "runs_today": 4,
+ "runs_expected": 4,
  "limit_note": "Option prices are checked once per run, roughly every 15 minutes. A position that spikes past its stop and comes back between two runs is never seen to stop out, so results lean slightly optimistic. LTP is also not a quote: real fills could be worse in thin strikes, which the 1% slippage only partly covers."
 }
