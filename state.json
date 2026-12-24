@@ -1,57 +1,23 @@
 {
  "capital": 100000.0,
- "cash": 105846.62,
+ "cash": 104595.16,
  "day": "2026-12-24",
  "day_start_equity": 102094.54,
  "day_stopped": false,
  "entered_today": true,
  "errors": [],
  "halted": false,
- "last_cost": 12.0,
- "last_run": "2026-12-24T14:52",
+ "last_cost": null,
+ "last_run": "2026-12-24T15:07",
  "peak": 106603.91,
- "position": {
-  "credit": 18.95,
-  "entry_charges": 53.14,
-  "expiry": "2026-12-29",
-  "last_ltp": {
-   "NIFTY26DEC25700CE": 17.8,
-   "NIFTY26DEC25900CE": 6.8
-  },
-  "legs": [
-   {
-    "contract": "NIFTY26DEC25700CE",
-    "entry": 29.1,
-    "kind": "CE",
-    "ltp": 29.6,
-    "side": "SELL",
-    "strike": 25700
-   },
-   {
-    "contract": "NIFTY26DEC25900CE",
-    "entry": 10.15,
-    "kind": "CE",
-    "ltp": 9.65,
-    "side": "BUY",
-    "strike": 25900
-   }
-  ],
-  "lots": 2,
-  "opened": "2026-12-24T09:52",
-  "planned_loss": 2569.78,
-  "qty": 130,
-  "stop": 37.9,
-  "structure": "bear_call",
-  "target": 9.47,
-  "worst_case": 23642.78
- },
- "runs_today": 24,
+ "position": null,
+ "runs_today": 25,
  "signal": {
   "decision": null,
   "or_high": 25496.099609375,
   "or_low": 25412.849609375,
   "reason": "no entries after 13:00",
-  "vix": 13.15999984741211
+  "vix": 13.050000190734863
  },
  "status": "ok"
 }

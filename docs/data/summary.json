@@ -1,18 +1,18 @@
 {
- "as_of": "2026-12-24T14:52",
- "last_run": "2026-12-24T14:52",
+ "as_of": "2026-12-24T15:07",
+ "last_run": "2026-12-24T15:07",
  "status": "ok",
  "errors": [],
  "halted": false,
  "stop_file": false,
  "capital": 100000.0,
- "cash": 105846.62,
- "equity": 104286.62,
+ "cash": 104595.16,
+ "equity": 104595.16,
  "peak": 106603.91,
  "max_drawdown_pct": 5.36,
  "day": "2026-12-24",
  "day_start_equity": 102094.54,
- "day_pnl": 2192.08,
+ "day_pnl": 2500.62,
  "day_stopped": false,
  "entered_today": true,
  "signal": {
@@ -20,47 +20,15 @@
   "or_high": 25496.099609375,
   "or_low": 25412.849609375,
   "reason": "no entries after 13:00",
-  "vix": 13.15999984741211
+  "vix": 13.050000190734863
  },
- "position": {
-  "structure": "bear_call",
-  "expiry": "2026-12-29",
-  "lots": 2,
-  "qty": 130,
-  "credit": 18.95,
-  "target": 9.47,
-  "stop": 37.9,
-  "planned_loss": 2569.78,
-  "worst_case": 23642.78,
-  "opened": "2026-12-24T09:52",
-  "entry_charges": 53.14,
-  "legs": [
-   {
-    "contract": "NIFTY26DEC25700CE",
-    "strike": 25700,
-    "kind": "CE",
-    "side": "SELL",
-    "entry": 29.1,
-    "ltp": 17.8
-   },
-   {
-    "contract": "NIFTY26DEC25900CE",
-    "strike": 25900,
-    "kind": "CE",
-    "side": "BUY",
-    "entry": 10.15,
-    "ltp": 6.8
-   }
-  ],
-  "cost": 12.0,
-  "unrealised": 903.5
- },
- "net_since_start": 3436.26,
- "charges_total": 535.24,
+ "position": null,
+ "net_since_start": 4595.16,
+ "charges_total": 637.34,
  "stats": {
-  "trades": 5,
-  "win_rate": 0.8,
-  "profit_factor": 1.9,
+  "trades": 6,
+  "win_rate": 0.8333,
+  "profit_factor": 2.2,
   "best_trade": 1921.01,
   "worst_trade": -3836.31
  },
@@ -83,10 +51,10 @@
   },
   {
    "date": "2026-12-24",
-   "net": 1921.01
+   "net": 3079.91
   }
  ],
- "runs_today": 24,
- "runs_expected": 24,
+ "runs_today": 25,
+ "runs_expected": 25,
  "limit_note": "Option prices are checked once per run, roughly every 15 minutes. A position that spikes past its stop and comes back between two runs is never seen to stop out, so results lean slightly optimistic. LTP is also not a quote: real fills could be worse in thin strikes, which the 1% slippage only partly covers."
 }

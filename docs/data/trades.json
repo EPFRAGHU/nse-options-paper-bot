@@ -83,5 +83,22 @@
   "planned_loss": 3631.92,
   "worst_case": 22598.92,
   "exit_reason": "target"
+ },
+ {
+  "opened": "2026-12-24T09:52",
+  "closed": "2026-12-24T15:07",
+  "structure": "bear_call",
+  "expiry": "2026-12-29",
+  "strikes": "25700CE/25900CE",
+  "lots": 2.0,
+  "qty": 130.0,
+  "credit": 18.95,
+  "exit_cost": 9.25,
+  "gross": 1261.0,
+  "charges": 102.1,
+  "net": 1158.9,
+  "planned_loss": 2569.78,
+  "worst_case": 23642.78,
+  "exit_reason": "target"
  }
 ]
