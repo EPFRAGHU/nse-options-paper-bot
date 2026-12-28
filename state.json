@@ -1,23 +1,57 @@
 {
  "capital": 100000.0,
- "cash": 104595.16,
+ "cash": 106143.07,
  "day": "2026-12-28",
  "day_start_equity": 104595.16,
  "day_stopped": false,
- "entered_today": false,
+ "entered_today": true,
  "errors": [],
  "halted": false,
- "last_cost": null,
- "last_run": "2026-12-28T10:07",
+ "last_cost": 14.3,
+ "last_run": "2026-12-28T10:22",
  "peak": 106603.91,
- "position": null,
- "runs_today": 5,
+ "position": {
+  "credit": 12.3,
+  "entry_charges": 51.09,
+  "expiry": "2026-12-29",
+  "last_ltp": {
+   "NIFTY26DEC24900PE": 6.25,
+   "NIFTY26DEC25100PE": 19.55
+  },
+  "legs": [
+   {
+    "contract": "NIFTY26DEC25100PE",
+    "entry": 19.05,
+    "kind": "PE",
+    "ltp": 19.55,
+    "side": "SELL",
+    "strike": 25100
+   },
+   {
+    "contract": "NIFTY26DEC24900PE",
+    "entry": 6.75,
+    "kind": "PE",
+    "ltp": 6.25,
+    "side": "BUY",
+    "strike": 24900
+   }
+  ],
+  "lots": 2,
+  "opened": "2026-12-28T10:22",
+  "planned_loss": 1701.18,
+  "qty": 130,
+  "stop": 24.6,
+  "structure": "bull_put",
+  "target": 6.15,
+  "worst_case": 24503.18
+ },
+ "runs_today": 6,
  "signal": {
-  "decision": null,
+  "decision": "bull_put",
   "or_high": 25299.099609375,
   "or_low": 25169.55078125,
-  "reason": "inside opening range, waiting",
-  "vix": 13.387499809265137
+  "reason": "5-min close above range high at 10:15; opened bull_put, 2 lot(s), credit 12.30",
+  "vix": 13.147500038146973
  },
  "status": "ok"
 }
