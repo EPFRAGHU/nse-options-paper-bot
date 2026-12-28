@@ -1,18 +1,18 @@
 {
- "as_of": "2026-12-28T10:52",
- "last_run": "2026-12-28T10:52",
+ "as_of": "2026-12-28T11:07",
+ "last_run": "2026-12-28T11:07",
  "status": "ok",
  "errors": [],
  "halted": false,
  "stop_file": false,
  "capital": 100000.0,
  "cash": 106143.07,
- "equity": 104973.07,
+ "equity": 104953.57,
  "peak": 106603.91,
  "max_drawdown_pct": 5.36,
  "day": "2026-12-28",
  "day_start_equity": 104595.16,
- "day_pnl": 377.91,
+ "day_pnl": 358.41,
  "day_stopped": false,
  "entered_today": true,
  "signal": {
@@ -20,7 +20,7 @@
   "or_high": 25299.099609375,
   "or_low": 25169.55078125,
   "reason": "5-min close above range high at 10:15; not entering (position open, already traded today, or stopped)",
-  "vix": 13.15250015258789
+  "vix": 13.114999771118164
  },
  "position": {
   "structure": "bull_put",
@@ -41,7 +41,7 @@
     "kind": "PE",
     "side": "SELL",
     "entry": 19.05,
-    "ltp": 12.55
+    "ltp": 12.95
    },
    {
     "contract": "NIFTY26DEC24900PE",
@@ -49,11 +49,11 @@
     "kind": "PE",
     "side": "BUY",
     "entry": 6.75,
-    "ltp": 4.55
+    "ltp": 4.8
    }
   ],
-  "cost": 9.0,
-  "unrealised": 429.0
+  "cost": 9.15,
+  "unrealised": 409.5
  },
  "net_since_start": 4595.16,
  "charges_total": 637.34,
@@ -86,7 +86,7 @@
    "net": 3079.91
   }
  ],
- "runs_today": 8,
- "runs_expected": 8,
+ "runs_today": 9,
+ "runs_expected": 9,
  "limit_note": "Option prices are checked once per run, roughly every 15 minutes. A position that spikes past its stop and comes back between two runs is never seen to stop out, so results lean slightly optimistic. LTP is also not a quote: real fills could be worse in thin strikes, which the 1% slippage only partly covers."
 }
