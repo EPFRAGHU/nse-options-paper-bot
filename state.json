@@ -8,16 +8,16 @@
  "errors": [],
  "halted": false,
  "last_cost": null,
- "last_run": "2026-12-29T13:01",
+ "last_run": "2026-12-29T13:07",
  "peak": 106603.91,
  "position": null,
- "runs_today": 12,
+ "runs_today": 13,
  "signal": {
   "decision": null,
   "or_high": 25398.80078125,
   "or_low": 25293.349609375,
   "reason": "no entries after 13:00",
-  "vix": 13.132499694824219
+  "vix": 13.204999923706055
  },
  "status": "ok"
 }
