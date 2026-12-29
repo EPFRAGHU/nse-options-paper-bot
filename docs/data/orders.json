@@ -278,5 +278,25 @@
   "price": 0.8,
   "value": 104.0,
   "reason": "target"
+ },
+ {
+  "time": "2026-12-29T10:07",
+  "contract": "NIFTY2710525100PE",
+  "side": "SELL",
+  "qty": 130.0,
+  "ltp": 46.25,
+  "price": 45.75,
+  "value": 5947.5,
+  "reason": "bull_put entry"
+ },
+ {
+  "time": "2026-12-29T10:07",
+  "contract": "NIFTY2710524900PE",
+  "side": "BUY",
+  "qty": 130.0,
+  "ltp": 21.75,
+  "price": 22.25,
+  "value": 2892.5,
+  "reason": "bull_put entry"
  }
 ]
