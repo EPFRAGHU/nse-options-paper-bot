@@ -100,5 +100,22 @@
   "planned_loss": 2569.78,
   "worst_case": 23642.78,
   "exit_reason": "target"
+ },
+ {
+  "opened": "2026-12-28T10:22",
+  "closed": "2026-12-29T09:55",
+  "structure": "bull_put",
+  "expiry": "2026-12-29",
+  "strikes": "25100PE/24900PE",
+  "lots": 2.0,
+  "qty": 130.0,
+  "credit": 12.3,
+  "exit_cost": 1.95,
+  "gross": 1345.5,
+  "charges": 98.6,
+  "net": 1246.9,
+  "planned_loss": 1701.18,
+  "worst_case": 24503.18,
+  "exit_reason": "target"
  }
 ]
