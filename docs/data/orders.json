@@ -318,5 +318,45 @@
   "price": 48.85,
   "value": 6350.5,
   "reason": "stop"
+ },
+ {
+  "time": "2026-12-30T11:07",
+  "contract": "NIFTY2710525050PE",
+  "side": "SELL",
+  "qty": 65.0,
+  "ltp": 44.35,
+  "price": 43.85,
+  "value": 2850.25,
+  "reason": "iron_condor entry"
+ },
+ {
+  "time": "2026-12-30T11:07",
+  "contract": "NIFTY2710524850PE",
+  "side": "BUY",
+  "qty": 65.0,
+  "ltp": 18.25,
+  "price": 18.75,
+  "value": 1218.75,
+  "reason": "iron_condor entry"
+ },
+ {
+  "time": "2026-12-30T11:07",
+  "contract": "NIFTY2710525700CE",
+  "side": "SELL",
+  "qty": 65.0,
+  "ltp": 38.45,
+  "price": 37.95,
+  "value": 2466.75,
+  "reason": "iron_condor entry"
+ },
+ {
+  "time": "2026-12-30T11:07",
+  "contract": "NIFTY2710525900CE",
+  "side": "BUY",
+  "qty": 65.0,
+  "ltp": 13.55,
+  "price": 14.05,
+  "value": 913.25,
+  "reason": "iron_condor entry"
  }
 ]
