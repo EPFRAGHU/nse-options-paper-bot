@@ -7,18 +7,18 @@
  "entered_today": false,
  "errors": [],
  "halted": false,
- "last_cost": 64.0,
- "last_run": "2026-12-31T11:07",
+ "last_cost": 64.35,
+ "last_run": "2026-12-31T11:22",
  "peak": 106603.91,
  "position": {
   "credit": 49.0,
   "entry_charges": 102.87,
   "expiry": "2027-01-05",
   "last_ltp": {
-   "NIFTY2710524850PE": 42.85,
-   "NIFTY2710525050PE": 96.7,
-   "NIFTY2710525700CE": 13.15,
-   "NIFTY2710525900CE": 5.5
+   "NIFTY2710524850PE": 43.3,
+   "NIFTY2710525050PE": 97.9,
+   "NIFTY2710525700CE": 12.45,
+   "NIFTY2710525900CE": 5.2
   },
   "legs": [
    {
@@ -63,13 +63,13 @@
   "target": 24.5,
   "worst_case": 10020.74
  },
- "runs_today": 9,
+ "runs_today": 10,
  "signal": {
   "decision": "bull_put",
   "or_high": 25144.05078125,
   "or_low": 25046.0,
   "reason": "5-min close above range high at 10:10; not entering (position open, already traded today, or stopped)",
-  "vix": 13.567500114440918
+  "vix": 13.645000457763672
  },
  "status": "ok"
 }
