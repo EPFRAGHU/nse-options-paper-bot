@@ -1,6 +1,6 @@
 {
- "as_of": "2027-01-01T13:22",
- "last_run": "2027-01-01T13:22",
+ "as_of": "2027-01-01T13:37",
+ "last_run": "2027-01-01T13:37",
  "status": "ok",
  "errors": [
   "no NSE holiday list for 2027: weekends only"
@@ -9,12 +9,12 @@
  "stop_file": false,
  "capital": 100000.0,
  "cash": 104580.05,
- "equity": 102763.3,
+ "equity": 102701.55,
  "peak": 106603.91,
  "max_drawdown_pct": 6.85,
  "day": "2027-01-01",
  "day_start_equity": 101863.05,
- "day_pnl": 900.25,
+ "day_pnl": 838.5,
  "day_stopped": false,
  "entered_today": false,
  "signal": {
@@ -22,7 +22,7 @@
   "or_high": 25218.05078125,
   "or_low": 25139.19921875,
   "reason": "no entries after 13:00",
-  "vix": 13.345000267028809
+  "vix": 13.364999771118164
  },
  "position": {
   "structure": "iron_condor",
@@ -43,7 +43,7 @@
     "kind": "PE",
     "side": "SELL",
     "entry": 43.85,
-    "ltp": 26.15
+    "ltp": 30.7
    },
    {
     "contract": "NIFTY2710524850PE",
@@ -51,7 +51,7 @@
     "kind": "PE",
     "side": "BUY",
     "entry": 18.75,
-    "ltp": 9.0
+    "ltp": 10.5
    },
    {
     "contract": "NIFTY2710525700CE",
@@ -59,7 +59,7 @@
     "kind": "CE",
     "side": "SELL",
     "entry": 37.95,
-    "ltp": 12.2
+    "ltp": 9.7
    },
    {
     "contract": "NIFTY2710525900CE",
@@ -67,11 +67,11 @@
     "kind": "CE",
     "side": "BUY",
     "entry": 14.05,
-    "ltp": 3.4
+    "ltp": 3.0
    }
   ],
-  "cost": 27.95,
-  "unrealised": 1368.25
+  "cost": 28.9,
+  "unrealised": 1306.5
  },
  "net_since_start": 1497.92,
  "charges_total": 855.08,
@@ -108,7 +108,7 @@
    "net": -3097.24
   }
  ],
- "runs_today": 18,
- "runs_expected": 18,
+ "runs_today": 19,
+ "runs_expected": 19,
  "limit_note": "Option prices are checked once per run, roughly every 15 minutes. A position that spikes past its stop and comes back between two runs is never seen to stop out, so results lean slightly optimistic. LTP is also not a quote: real fills could be worse in thin strikes, which the 1% slippage only partly covers."
 }
