@@ -1,9 +1,10 @@
 {
- "as_of": "2027-01-01T14:07",
- "last_run": "2027-01-01T14:07",
- "status": "ok",
+ "as_of": "2027-01-01T14:22",
+ "last_run": "2027-01-01T14:22",
+ "status": "data error",
  "errors": [
-  "no NSE holiday list for 2027: weekends only"
+  "no NSE holiday list for 2027: weekends only",
+  "chain: HTTP 403"
  ],
  "halted": false,
  "stop_file": false,
@@ -22,7 +23,7 @@
   "or_high": 25218.05078125,
   "or_low": 25139.19921875,
   "reason": "no entries after 13:00",
-  "vix": 13.354999542236328
+  "vix": 13.375
  },
  "position": {
   "structure": "iron_condor",
@@ -108,7 +109,7 @@
    "net": -3097.24
   }
  ],
- "runs_today": 21,
- "runs_expected": 21,
+ "runs_today": 22,
+ "runs_expected": 22,
  "limit_note": "Option prices are checked once per run, roughly every 15 minutes. A position that spikes past its stop and comes back between two runs is never seen to stop out, so results lean slightly optimistic. LTP is also not a quote: real fills could be worse in thin strikes, which the 1% slippage only partly covers."
 }
